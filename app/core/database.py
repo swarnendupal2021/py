@@ -41,8 +41,3 @@ def test_database_connection():
             print("Database connection failed!")
             print(f"Error: {exc}")
 
-
-       # from app.core.database import test_database_connection
-
-       # if __name__ == "__main__":
-test_database_connection()

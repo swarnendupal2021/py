@@ -38,4 +38,9 @@ database_url = os.getenv("DATABASE_URL")
 Python provides a built-in module called os.
 
 It allows Python programs to interact with operating-system features, including environment variables.
+The python-dotenv package provides the load_dotenv() function, which reads variables from .env and loads them into the processz's environment.
 
+7.python -m pip install alembic
+alembic init migrations
+
+alembic revision --autogenerate -m "create documents table"
