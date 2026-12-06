@@ -1,6 +1,7 @@
 PS C:\WINDOWS\System32> cd D:\study\python\fullstacl
 PS D:\study\python\fullstacl> .\.venv\Scripts\Activate.ps1
 
+
 1.. Why do we use a class instead of creating separate variables?
   A class provides a common blueprint for creating multiple document objects. Each object maintains its own data (filename, content, size), while sharing the same structure and behavior.
 
@@ -17,9 +18,24 @@ self.filename on the left-hand side represents an instance attribute belonging t
 
 Therefore, we assign the parameter's value to the object's attribute so that the value remains accessible after the constructor finishes executing.
 
+4. create account and db at postgres neon postgresql://neondb_owner:npg_yCgP6QXTo2uz@ep-cold-tree-bio94uwd-pooler.c-5.ap-southeast-1.aws.neon.tech/fullstack_ai_db?sslmode=require&channel_binding=require
 
-Day 4 — Validation and errors
 
-Learn HTTPException, status codes and custom error responses.
+5. install below packages
+python -m pip install "sqlalchemy>=2,<3" "psycopg[binary]>=3,<4" python-dotenv
 
-Practice: Return 404 when a document doesn't exist, 400 for invalid input and 413 for oversized uploads.
+SQLAlchemy	Database connection and ORM
+Psycopg 3	PostgreSQL driver
+python-dotenv	Reads database credentials from .env
+
+
+6.
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+database_url = os.getenv("DATABASE_URL")
+Python provides a built-in module called os.
+
+It allows Python programs to interact with operating-system features, including environment variables.
+
