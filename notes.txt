@@ -16,3 +16,10 @@ filename on the right-hand side represents the parameter passed to the construct
 self.filename on the left-hand side represents an instance attribute belonging to the current object.
 
 Therefore, we assign the parameter's value to the object's attribute so that the value remains accessible after the constructor finishes executing.
+
+
+Day 4 — Validation and errors
+
+Learn HTTPException, status codes and custom error responses.
+
+Practice: Return 404 when a document doesn't exist, 400 for invalid input and 413 for oversized uploads.

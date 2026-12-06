@@ -1,12 +1,18 @@
-print("Document AI application started")
-class Document:
-    def __init__(self,content,filename):
-        self.content = content
-        self.filename = filename
-        self.size=len(content)
-    def display(self):
-        return (f"content is: {self.content} and filename is: {self.filename} size is: {self.size}")
 
+from fastapi import FastAPI
 
-docobj = Document('kgkgkkg \n bnbnnb','newfile.txt')
-print(docobj.display())
+from app.routes.documents import router as document_router
+
+app = FastAPI(
+    title="Document Management API",
+    description="A simple CRUD API using FastAPI",
+    version="1.0.0"
+)
+
+app.include_router(document_router)
+
+@app.get("/")
+def root():
+    return {
+        "message": "Document Management API is running"
+    }
