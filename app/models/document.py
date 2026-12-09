@@ -10,12 +10,12 @@ class Document(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     #Mapped[int] indicates the Python type
     #primary_key=True makes it the primary key.PostgreSQL automatically generates the ID because SQLAlchemy configures an integer primary key with an identity/sequence-based default.
-    title: Mapped[str] = mapped_column(
+    filename: Mapped[str] = mapped_column(
         String(255),
         nullable=False
     )
 
-    content: Mapped[str | None] = mapped_column(
+    description: Mapped[str] = mapped_column(
         Text,
-        nullable=True
+        nullable=False
     )
