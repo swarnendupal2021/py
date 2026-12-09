@@ -7,7 +7,7 @@ from app.models.base import Base
 class Document(Base):
     __tablename__ = "documents"
 
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    id: Mapped[int] = mapped_column(primary_key=True)
     #Mapped[int] indicates the Python type
     #primary_key=True makes it the primary key.PostgreSQL automatically generates the ID because SQLAlchemy configures an integer primary key with an identity/sequence-based default.
     title: Mapped[str] = mapped_column(

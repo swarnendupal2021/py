@@ -40,7 +40,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = config.get_main_option("sqlalchemy.url")
+    url = database_url
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -61,7 +61,10 @@ def run_migrations_online() -> None:
     """
     connectable =  create_engine(
     url = database_url,
-    pool_pre_ping=True
+    poolclass=pool.NullPool,
+    connect_args = {
+        "connect_timeout": 10
+    }
 )
 
     with connectable.connect() as connection:

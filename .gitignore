@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .env
 .idea/
+notes.txt
+alchemy_db_notes.txt

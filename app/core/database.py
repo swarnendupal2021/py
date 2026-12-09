@@ -11,7 +11,10 @@ if not database_url:
 
 engine = create_engine(
     url = database_url,
-    pool_pre_ping=True
+    pool_pre_ping=True,
+    connect_args={
+        "connect_timeout": 10
+     }
 )
 # Create a reusable session factory
 SessionLocal = sessionmaker(
@@ -40,4 +43,3 @@ def test_database_connection():
         except SQLAlchemyError as exc:
             print("Database connection failed!")
             print(f"Error: {exc}")
-
